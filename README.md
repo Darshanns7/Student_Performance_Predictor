@@ -313,7 +313,7 @@ The Gemini API key is configured through Render environment variables rather tha
 ## 📸 Application Screenshots
 
 ### 1. Student Dashboard
-![Student Performance Predictor Dashboard](screenshots/dashboard.png)
+![Student Performance Predictor Dashboard](screenshots/dashboard.png.png)
 
 ### 2. Prediction Result and Gemini AI Explanation
-![Prediction Result](screenshots/prediction-result.png)
+![Prediction Result](screenshots/prediction-result.png.png)
