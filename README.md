@@ -310,3 +310,10 @@ The Gemini API key is configured through Render environment variables rather tha
 ⭐ If you find this project interesting, consider giving the repository a star!
 
 **Built using Machine Learning, Flask, and Google Gemini AI.**
+## 📸 Application Screenshots
+
+### 1. Student Dashboard
+![Student Performance Predictor Dashboard](screenshots/dashboard.png)
+
+### 2. Prediction Result and Gemini AI Explanation
+![Prediction Result](screenshots/prediction-result.png)
