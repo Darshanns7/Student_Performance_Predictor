@@ -1,83 +1,312 @@
-# Student Performance Predictor
+# 🎓 Student Performance Predictor
+### AI-Powered Academic Performance Prediction & Insights
 
-An AI-powered academic performance prediction application using Random Forest Regression and Google Gemini AI.
+An AI-powered web application that predicts students' examination scores using Machine Learning and generates personalized academic insights and study recommendations using Google's Gemini API.
 
-## Features
-- Exam score prediction using 19 student-related features.
-- Tuned Random Forest Regression model.
-- AI-generated performance explanations.
-- Student strengths and improvement areas.
-- Personalized study recommendations.
-- Weekly study plan.
-- Responsive web dashboard.
-- Flask REST API.
-- Gemini failure fallback.
+🌐 **Live Demo:** https://student-performance-predictor-3eu3.onrender.com
 
-## Technology Stack
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- Random Forest Regressor
-- Flask and Flask-CORS
-- Google Gemini API
-- HTML, CSS and JavaScript
+📂 **GitHub Repository:** https://github.com/Darshanns7/Student_Performance_Predictor
 
-## Model Performance
+---
 
-| Metric | Result |
+## 📌 Project Overview
+
+The Student Performance Predictor analyzes academic, personal, and learning-environment factors to estimate a student's examination score.
+
+It uses a **Tuned Random Forest Regressor** for numerical score prediction and **Google Gemini AI** to generate explanations, identify strengths, highlight improvement areas, and suggest personalized study recommendations.
+
+The application provides an interactive dashboard where users enter 19 student-related features and receive an estimated examination score along with AI-generated academic insights.
+
+## ✨ Key Features
+
+- **Academic Score Prediction:** Predicts examination scores using a trained Random Forest Regression model.
+- **19 Input Features:** Analyzes academic, learning-environment, and personal factors.
+- **AI-Powered Explanations:** Uses Google Gemini to explain prediction results.
+- **Personalized Recommendations:** Provides suggestions for academic improvement.
+- **Weekly Study Plan:** Generates a suggested weekly study schedule.
+- **Interactive Dashboard:** Clean and responsive user interface.
+- **Input Validation:** Validates student information before prediction.
+- **Fallback Mechanism:** Provides a deterministic explanation when the Gemini API is unavailable.
+- **Live Deployment:** Hosted on Render.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Machine Learning | Scikit-learn |
+| ML Algorithm | Random Forest Regressor |
+| Data Processing | Pandas, NumPy |
+| Backend | Flask, Flask-CORS |
+| AI Integration | Google Gemini API |
+| Frontend | HTML, CSS, JavaScript |
+| Model Serialization | Joblib |
+| Deployment | Render |
+| Version Control | Git, GitHub |
+
+## 📊 Dataset
+
+**Dataset:** Student Performance Factors
+
+**Source:** [Kaggle – Student Performance Factors](https://www.kaggle.com/datasets/lainguyn123/student-performance-factors)
+
+Dataset details:
+
+- Original records: 6,607
+- Original columns: 20
+- Input features: 19
+- Target variable: `Exam_Score`
+- Records used for model training: 6,606
+
+One record containing an examination score above 100 was excluded during data cleaning.
+
+### Input Features
+
+The application uses 19 features grouped into three categories.
+
+**1. Academic Information**
+- Hours Studied
+- Attendance
+- Previous Scores
+- Tutoring Sessions
+- Sleep Hours
+- Physical Activity
+
+**2. Learning Environment**
+- Parental Involvement
+- Access to Resources
+- Teacher Quality
+- School Type
+- Family Income
+- Parental Education Level
+
+**3. Personal and Social Factors**
+- Extracurricular Activities
+- Motivation Level
+- Internet Access
+- Peer Influence
+- Learning Disabilities
+- Distance from Home
+- Gender
+
+## 🤖 Machine Learning Model
+
+The project uses a **Tuned Random Forest Regressor** to estimate examination scores.
+
+### Data Preprocessing
+
+- Removed invalid target records.
+- Handled missing numerical values using median imputation.
+- Handled missing categorical values using most-frequent imputation.
+- Applied One-Hot Encoding to categorical features.
+- Used a preprocessing pipeline to ensure consistent transformations.
+
+### Model Training
+
+- Train-test split: 80:20
+- Training records: 5,284
+- Testing records: 1,322
+- Hyperparameter tuning: RandomizedSearchCV
+- Cross-validation: 5-fold
+- Random state: 42
+
+### Best Hyperparameters
+
+| Parameter | Value |
 |---|---:|
-| Training records | 6,606 |
-| Input features | 19 |
-| Test MAE | 0.9948 |
-| Test RMSE | 1.8763 |
-| Test R2 | 0.7338 |
+| n_estimators | 400 |
+| max_depth | 20 |
+| min_samples_split | 5 |
+| min_samples_leaf | 2 |
+| max_features | 0.7 |
 
-These metrics were measured on the held-out test set before the final model was retrained on all 6,606 cleaned records.
+### Model Evaluation
 
-The dataset contains very few high-scoring examples. The model may underestimate unusually high exam scores.
+The tuned model was evaluated on the held-out test dataset before the final model was refitted using all 6,606 cleaned records.
 
-## Project Structure
+| Evaluation Metric | Result |
+|---|---:|
+| MAE | 0.9948 |
+| RMSE | 1.8763 |
+| R² Score | 0.7338 |
+
+**Metric interpretation:**
+- MAE measures the average absolute prediction error.
+- RMSE penalizes larger prediction errors more heavily.
+- R² measures the proportion of target variance explained by the model on the test dataset.
+
+These metrics describe performance on the held-out test set and do not guarantee the same performance for every student profile.
+
+## 🧠 Gemini AI Integration
+
+Google Gemini API is integrated as an explanation and recommendation layer.
+
+After the Random Forest model predicts an examination score, Gemini receives the student information and predicted score to generate:
+
+1. Performance Overview
+2. Student Strengths
+3. Areas for Improvement
+4. Personalized Recommendations
+5. Weekly Study Plan
+
+**Important:** Gemini does not calculate, modify, or override the numerical prediction generated by the Random Forest model.
+
+If Gemini is temporarily unavailable, the application continues to provide the prediction with a fallback explanation.
+
+## 🏗️ Project Architecture
+
 ```text
 Student_Performance_Predictor/
+│
 ├── backend/
 │   ├── __init__.py
 │   └── app.py
+│
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
+│
 ├── models/
 │   ├── student_performance_model.pkl
 │   └── model_info.json
-├── requirements.txt
-├── render.yaml
+│
 ├── .gitignore
-└── README.md
+├── README.md
+├── requirements.txt
+└── render.yaml
 ```
 
-## Installation
-Install dependencies:
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Darshanns7/Student_Performance_Predictor.git
+
+cd Student_Performance_Predictor
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-Set environment variables:
-```text
-GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-3.5-flash-lite
+### 4. Configure Gemini API Key
+
+Obtain an API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+Set the environment variables.
+
+**Windows PowerShell**
+```powershell
+$env:GEMINI_API_KEY="YOUR_API_KEY"
+$env:GEMINI_MODEL="gemini-3.5-flash-lite"
 ```
 
-Run the application:
+**Linux / macOS**
 ```bash
-python backend/app.py
+export GEMINI_API_KEY="YOUR_API_KEY"
+export GEMINI_MODEL="gemini-3.5-flash-lite"
 ```
 
-Open http://127.0.0.1:5000
+Never commit API keys or other credentials to GitHub.
 
-## Deployment
-The project includes a Render configuration. Set GEMINI_API_KEY in Render environment variables.
+### 5. Run the Application
 
-Never upload API keys or .env files to GitHub.
+```bash
+python -m backend.app
+```
 
-## Disclaimer
-Predictions are machine-learning estimates and do not guarantee actual examination results.
+Open the application in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+**Note:** The trained model file is included in the repository. The original dataset and training notebooks are not included in the deployment repository.
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Serves the web application |
+| GET | `/health` | Checks backend and model status |
+| POST | `/predict` | Predicts examination score and generates AI explanation |
+
+### Prediction API
+
+**Endpoint:**
+```text
+POST /predict
+```
+
+The endpoint accepts student information containing all 19 input features and returns:
+
+- Predicted examination score
+- Machine learning model information
+- AI-generated explanation, when available
+- AI service status
+
+## 🚀 Deployment
+
+The application is deployed using **Render**.
+
+Live Application:
+
+https://student-performance-predictor-3eu3.onrender.com
+
+Deployment configuration is maintained in `render.yaml`.
+
+The Gemini API key is configured through Render environment variables rather than stored in the source code.
+
+**Free-tier hosting note:** Render free web services may spin down after inactivity, resulting in a delay when the application is accessed again.
+
+## ⚠️ Limitations
+
+- Predictions are estimates, not guaranteed examination results.
+- Model performance may vary for student profiles that are underrepresented in the training dataset.
+- Very high examination scores are relatively rare in the dataset, so predictions for those profiles may be less reliable.
+- Gemini-generated explanations depend on external API availability.
+- Recommendations are AI-generated suggestions and should not be treated as guaranteed academic outcomes.
+
+## 🔮 Future Improvements
+
+- Improve prediction performance for underrepresented high-score ranges.
+- Add visual analytics and student performance charts.
+- Improve AI recommendation consistency.
+- Add student prediction history.
+- Introduce downloadable prediction reports.
+- Explore additional regression algorithms for comparison.
+
+## 👨‍💻 Author
+
+**Darshan N S**
+
+- GitHub: https://github.com/Darshanns7
+- LinkedIn: https://www.linkedin.com/in/darshan-n-s/
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
+
+**Built using Machine Learning, Flask, and Google Gemini AI.**
