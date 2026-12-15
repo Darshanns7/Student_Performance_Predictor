@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered Student Performance Predictor">
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">SP</div>
+        <div>
+            <h2>Student Predictor</h2>
+            <p>AI-powered academic insights</p>
+        </div>
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        Prediction System
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <span class="eyebrow">ACADEMIC PERFORMANCE ANALYTICS</span>
+            <h1>Understand your <span>academic potential.</span></h1>
+            <p>
+                Enter your academic details to estimate your exam score
+                and receive personalized study recommendations.
+            </p>
+        </div>
+        <div class="hero-symbol">🎓</div>
+    </section>
+
+    <section class="content-grid">
+
+        <div class="form-card">
+
+            <div class="section-heading">
+                <div>
+                    <span class="step-label">STUDENT INFORMATION</span>
+                    <h2>Enter your details</h2>
+                    <p>Complete all 19 fields to generate your prediction.</p>
+                </div>
+                <span class="field-count">19 FEATURES</span>
+            </div>
+
+            <form id="predictionForm">
+
+                <div class="form-section">
+                    <h3><span>01</span> Academic Information</h3>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="Hours_Studied">Hours Studied (per week)</label>
+                            <input type="number" id="Hours_Studied"
+                                   min="0" max="168" step="any" required
+                                   placeholder="Example: 20">
+                        </div>
+
+                        <div class="field">
+                            <label for="Attendance">Attendance (%)</label>
+                            <input type="number" id="Attendance"
+                                   min="0" max="100" step="any" required
+                                   placeholder="Example: 85">
+                        </div>
+
+                        <div class="field">
+                            <label for="Previous_Scores">Previous Scores</label>
+                            <input type="number" id="Previous_Scores"
+                                   min="0" max="100" step="any" required
+                                   placeholder="Example: 75">
+                        </div>
+
+                        <div class="field">
+                            <label for="Tutoring_Sessions">Tutoring Sessions</label>
+                            <input type="number" id="Tutoring_Sessions"
+                                   min="0" max="100" step="1" required
+                                   placeholder="Example: 2">
+                        </div>
+
+                        <div class="field">
+                            <label for="Sleep_Hours">Sleep Hours (per day)</label>
+                            <input type="number" id="Sleep_Hours"
+                                   min="0" max="24" step="any" required
+                                   placeholder="Example: 7">
+                        </div>
+
+                        <div class="field">
+                            <label for="Physical_Activity">Physical Activity (hours per week)</label>
+                            <input type="number" id="Physical_Activity"
+                                   min="0" max="168" step="any" required
+                                   placeholder="Example: 3">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><span>02</span> Learning Environment</h3>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="Parental_Involvement">Parental Involvement</label>
+                            <select id="Parental_Involvement" required>
+                                <option value="">Select level</option>
+                                <option>Low</option>
+                                <option>Medium</option>
+                                <option>High</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Access_to_Resources">Access to Resources</label>
+                            <select id="Access_to_Resources" required>
+                                <option value="">Select level</option>
+                                <option>Low</option>
+                                <option>Medium</option>
+                                <option>High</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Teacher_Quality">Teacher Quality</label>
+                            <select id="Teacher_Quality" required>
+                                <option value="">Select level</option>
+                                <option>Low</option>
+                                <option>Medium</option>
+                                <option>High</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="School_Type">School Type</label>
+                            <select id="School_Type" required>
+                                <option value="">Select school type</option>
+                                <option>Public</option>
+                                <option>Private</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Family_Income">Family Income</label>
+                            <select id="Family_Income" required>
+                                <option value="">Select level</option>
+                                <option>Low</option>
+                                <option>Medium</option>
+                                <option>High</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Parental_Education_Level">Parental Education</label>
+                            <select id="Parental_Education_Level" required>
+                                <option value="">Select education</option>
+                                <option>High School</option>
+                                <option>College</option>
+                                <option>Postgraduate</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><span>03</span> Personal & Social Factors</h3>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="Extracurricular_Activities">Extracurricular Activities</label>
+                            <select id="Extracurricular_Activities" required>
+                                <option value="">Select option</option>
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Motivation_Level">Motivation Level</label>
+                            <select id="Motivation_Level" required>
+                                <option value="">Select level</option>
+                                <option>Low</option>
+                                <option>Medium</option>
+                                <option>High</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Internet_Access">Internet Access</label>
+                            <select id="Internet_Access" required>
+                                <option value="">Select option</option>
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Peer_Influence">Peer Influence</label>
+                            <select id="Peer_Influence" required>
+                                <option value="">Select influence</option>
+                                <option>Positive</option>
+                                <option>Neutral</option>
+                                <option>Negative</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Learning_Disabilities">Learning Disabilities</label>
+                            <select id="Learning_Disabilities" required>
+                                <option value="">Select option</option>
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Distance_from_Home">Distance from Home</label>
+                            <select id="Distance_from_Home" required>
+                                <option value="">Select distance</option>
+                                <option>Near</option>
+                                <option>Moderate</option>
+                                <option>Far</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Gender">Gender</label>
+                            <select id="Gender" required>
+                                <option value="">Select option</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="reset-btn" id="resetBtn">
+                        Clear Form
+                    </button>
+
+                    <button type="submit" class="predict-btn" id="predictBtn">
+                        <span id="buttonText">Generate Prediction</span>
+                        <span id="buttonArrow">→</span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <aside class="result-card" id="resultCard">
+
+            <div class="result-header">
+                <span class="step-label">PREDICTION RESULTS</span>
+                <span class="result-icon">✦</span>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📊</div>
+                <h3>Your results will appear here</h3>
+                <p>
+                    Complete the student information form and click
+                    Generate Prediction.
+                </p>
+            </div>
+
+            <div id="loadingState" class="loading-state hidden">
+                <div class="spinner"></div>
+                <h3>Analyzing your performance...</h3>
+                <p>Random Forest is generating your prediction.</p>
+                <p class="loading-subtext">Preparing your AI explanation may take a few seconds.</p>
+            </div>
+
+            <div id="resultContent" class="hidden">
+
+                <div class="score-box">
+                    <p>Predicted Exam Score</p>
+                    <div class="score-value">
+                        <span id="predictedScore">--</span>
+                        <small>/ 100</small>
+                    </div>
+                    <div class="score-track">
+                        <div id="scoreProgress" class="score-progress"></div>
+                    </div>
+                    <span class="score-note">Random Forest Regression</span>
+                </div>
+
+                <div class="ai-status-row">
+                    <span>AI Explanation</span>
+                    <span id="aiStatus" class="ai-badge">Waiting</span>
+                </div>
+
+                <div id="aiModelText" class="model-text"></div>
+
+                <div class="explanation-container">
+                    <div id="aiExplanation" class="ai-explanation"></div>
+                </div>
+
+                <p class="disclaimer">
+                    Disclaimer: This is a machine learning estimate,
+                    not a guaranteed examination result.
+                </p>
+
+            </div>
+
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">!</div>
+                <h3>Prediction failed</h3>
+                <p id="errorMessage">Something went wrong.</p>
+            </div>
+
+        </aside>
+
+    </section>
+
+    <footer>
+        <p>Student Performance Predictor · Random Forest + Gemini AI</p>
+        <p>Machine learning estimates are not guaranteed examination results.</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
